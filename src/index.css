@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   VozNauta by JoApps — Design System (JoApps Nauta Ecosystem Parity)
+   Light (:root) & Dark (html.dark) exact tokens matching
+   VeriNauta / ConverNauta / StemNauta / PDFNauta.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg-base: #fafafa;
+  --bg-header: rgba(250, 250, 250, 0.86);
+  --bg-elevated: #f4f4f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f4f4f5;
+  --bg-card-muted: rgba(255, 255, 255, 0.78);
+  --bg-input: #ffffff;
+
+  --accent-yellow: #facc15;
+  --accent-yellow-hover: #eab308;
+  --accent-yellow-text: #ca8a04;
+  --accent-yellow-text-strong: #b45309;
+  --accent-yellow-soft: rgba(250, 204, 21, 0.14);
+  --accent-yellow-border: rgba(234, 179, 8, 0.42);
+  --accent-yellow-border-strong: rgba(234, 179, 8, 0.68);
+  --accent-yellow-glow: rgba(250, 204, 21, 0.14);
+
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-on-accent: #0a0a0a;
+
+  --border-subtle: #e4e4e7;
+  --border-default: #d4d4d8;
+  --border-hover: #a1a1aa;
+
+  --status-success: #047857;
+  --status-success-icon: #10b981;
+  --status-success-bg: rgba(16, 185, 129, 0.12);
+  --status-success-border: rgba(16, 185, 129, 0.35);
+
+  --status-danger: #dc2626;
+  --status-danger-bg: rgba(239, 68, 68, 0.1);
+  --status-danger-border: rgba(239, 68, 68, 0.32);
+
+  --status-info: #2563eb;
+  --status-info-bg: rgba(59, 130, 246, 0.1);
+  --status-info-border: rgba(59, 130, 246, 0.32);
+
+  --shadow-card: 0 10px 26px -18px rgba(9, 9, 11, 0.18);
+  --shadow-featured: 0 0 0 1px rgba(234, 179, 8, 0.16), 0 16px 36px -22px rgba(9, 9, 11, 0.22);
+  --shadow-accent-btn: 0 10px 24px -12px rgba(234, 179, 8, 0.45);
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --bg-base: #0a0a0a;
+  --bg-header: rgba(10, 10, 10, 0.86);
+  --bg-elevated: #121215;
+  --bg-card: #18181b;
+  --bg-card-hover: #202026;
+  --bg-card-muted: rgba(24, 24, 27, 0.65);
+  --bg-input: #111114;
+
+  --accent-yellow: #facc15;
+  --accent-yellow-hover: #fde047;
+  --accent-yellow-text: #facc15;
+  --accent-yellow-text-strong: #facc15;
+  --accent-yellow-soft: rgba(250, 204, 21, 0.12);
+  --accent-yellow-border: rgba(250, 204, 21, 0.34);
+  --accent-yellow-border-strong: rgba(250, 204, 21, 0.62);
+  --accent-yellow-glow: rgba(250, 204, 21, 0.08);
+
+  --text-primary: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-on-accent: #0a0a0a;
+
+  --border-subtle: #27272a;
+  --border-default: #3f3f46;
+  --border-hover: #52525b;
+
+  --status-success: #34d399;
+  --status-success-icon: #10b981;
+  --status-success-bg: rgba(16, 185, 129, 0.14);
+  --status-success-border: rgba(16, 185, 129, 0.35);
+
+  --status-danger: #f87171;
+  --status-danger-bg: rgba(239, 68, 68, 0.14);
+  --status-danger-border: rgba(239, 68, 68, 0.38);
+
+  --status-info: #60a5fa;
+  --status-info-bg: rgba(59, 130, 246, 0.14);
+  --status-info-border: rgba(59, 130, 246, 0.35);
+
+  --shadow-card: 0 12px 32px -20px rgba(0, 0, 0, 0.75);
+  --shadow-featured: 0 0 0 1px rgba(250, 204, 21, 0.14), 0 20px 44px -24px rgba(0, 0, 0, 0.85);
+  --shadow-accent-btn: 0 10px 26px -10px rgba(250, 204, 21, 0.42);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.nauta-bg-glow {
+  background-image:
+    radial-gradient(ellipse 68% 36% at 50% -4%, var(--accent-yellow-glow), transparent 70%);
+}
+
+.nauta-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.nauta-card-featured {
+  background: var(--bg-card);
+  border: 1px solid var(--accent-yellow-border);
+  box-shadow: var(--shadow-featured);
+}
+
+.nauta-btn-primary {
+  background: var(--accent-yellow);
+  color: var(--text-on-accent);
+  font-weight: 700;
+  box-shadow: var(--shadow-accent-btn);
+  transition: transform 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.nauta-btn-primary:hover:not(:disabled) {
+  background: var(--accent-yellow-hover);
+  transform: translateY(-1px);
+}
+
+.nauta-btn-primary:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.nauta-btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.nauta-btn-secondary:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  border-color: var(--border-default);
+}
+
+.nauta-input {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nauta-input:focus {
+  outline: none;
+  border-color: var(--accent-yellow-border-strong);
+  box-shadow: 0 0 0 3px var(--accent-yellow-soft);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.recording-pulse {
+  animation: pulse-ring 1.6s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}

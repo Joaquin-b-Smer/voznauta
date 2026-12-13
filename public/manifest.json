@@ -1,0 +1,17 @@
+{
+  "name": "VozNauta by JoApps — Voz a Texto 100% Local",
+  "short_name": "VozNauta",
+  "description": "Transcribí audios de WhatsApp, reuniones, videos y dictado en vivo 100% en tu navegador con IA local (WebGPU + CPU), gratis y sin subir archivos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#FACC15",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VozNauta by JoApps — Transcriptor de Voz a Texto 100% Local, Gratis y Privado</title>
+    <meta
+      name="description"
+      content="Pasá voz a texto 100% gratis en tu navegador sin subir archivos. Transcribí audios de WhatsApp (.ogg/.opus), reuniones sin bots, videos y dictado en vivo con Whisper IA local (WebGPU + CPU) y exportá a Word, PDF, SRT y TXT."
+    />
+    <meta
+      name="keywords"
+      content="voz a texto gratis, transcriptor de audio online gratis, pasar audio de whatsapp a texto, whisper en el navegador, dictado por voz, generar subtitulos srt gratis, transcribir reuniones sin bots, audio a word gratis"
+    />
+    <meta name="author" content="JoApps" />
+    <meta name="application-name" content="VozNauta" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0A0A" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FACC15" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://voznauta.joapps.com.ar" />
+    <link rel="alternate" hreflang="es" href="https://voznauta.joapps.com.ar" />
+    <link rel="alternate" hreflang="en" href="https://voznauta.joapps.com.ar/en" />
+    <link rel="alternate" hreflang="x-default" href="https://voznauta.joapps.com.ar" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="VozNauta" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="VozNauta by JoApps" />
+    <meta property="og:title" content="VozNauta by JoApps — Transcriptor de Voz a Texto 100% Local, Gratis y Privado" />
+    <meta
+      property="og:description"
+      content="Transcribí notas de voz de WhatsApp (.ogg/.opus), reuniones sin bots, videos y dictado en vivo 100% en tu navegador con Whisper IA local (WebGPU + CPU). Gratis, sin límites y sin subir archivos."
+    />
+    <meta property="og:url" content="https://voznauta.joapps.com.ar" />
+    <meta property="og:image" content="https://voznauta.joapps.com.ar/og-cover.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VozNauta by JoApps — Transcriptor de Voz a Texto 100% Local y Gratis" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:locale:alternate" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VozNauta by JoApps — Voz a Texto 100% Local y Gratis" />
+    <meta
+      name="twitter:description"
+      content="Whisper IA local en tu navegador + Dictado en vivo + Grabador de reuniones sin bots + Subtítulos SRT/VTT + Word/PDF. 100% gratis y sin subir archivos."
+    />
+    <meta name="twitter:image" content="https://voznauta.joapps.com.ar/og-cover.png" />
+
+    <!-- Google Analytics 4 (JoApps Ecosystem — G-NTQG78DG1S) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTQG78DG1S"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-NTQG78DG1S', {
+        anonymize_ip: true,
+        app_name: 'VozNauta',
+      });
+    </script>
+
+    <!-- Fonts: exact JoApps Nauta typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: WebApplication + FAQPage for Google Rich Results -->
+    <script id="voznauta-jsonld" type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebApplication",
+          "name": "VozNauta by JoApps",
+          "alternateName": "VozNauta",
+          "url": "https://voznauta.joapps.com.ar",
+          "image": "https://voznauta.joapps.com.ar/og-cover.png",
+          "applicationCategory": "ProductivityApplication",
+          "operatingSystem": "Any (Web Browser, WebGPU / WebAssembly)",
+          "inLanguage": ["es", "en"],
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "featureList": [
+            "Transcripción de voz a texto con Whisper IA local (WebGPU + CPU)",
+            "Notas de voz de WhatsApp (.ogg / .opus) individuales y por lotes",
+            "Dictado por voz en tiempo real y modo 100% privado offline",
+            "Grabación de reuniones sin bots con separación estéreo de hablantes",
+            "Editor sincronizado con waveform y recorte inteligente de silencios VAD",
+            "Generador y editor de subtítulos SRT y VTT para Reels, TikTok y YouTube",
+            "Exportación local a Word (.docx), PDF, SRT, VTT, Markdown, TXT, CSV y JSON"
+          ],
+          "description": "Aplicación web 100% local y gratuita para pasar voz a texto, transcribir audios de WhatsApp, grabar reuniones sin bots, editar subtítulos SRT/VTT y exportar a Word, PDF, Markdown y TXT.",
+          "creator": {
+            "@type": "Organization",
+            "name": "JoApps",
+            "url": "https://joapps.com.ar"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Cómo paso notas de voz de WhatsApp a texto gratis?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Descargá o reenviá tus audios de WhatsApp (.ogg o .opus) y arrastralos directamente a VozNauta. Podés subir varios audios juntos, unirlos en un solo texto y exportarlos a Word, PDF o TXT gratis y sin límites."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Mis audios o reuniones se suben a algún servidor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Con Whisper Local (WebGPU/WASM), toda la transcripción se ejecuta directamente en tu navegador o celular. Tus archivos nunca se suben ni se guardan en servidores externos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo funciona la grabación de reuniones sin bots?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "En la pestaña Grabar Audio / Reunión elegí Reunión sin Bots, seleccioná la pestaña de Meet, Zoom, Teams o YouTube y activá Compartir audio de la pestaña. VozNauta graba tu micrófono y la reunión en canales estéreo separados para etiquetar automáticamente Vos vs. Reunión."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo generar subtítulos SRT o VTT gratis para Reels, TikTok y YouTube?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Subí tu audio o video a VozNauta, abrí la vista Subtítulos (SRT/VTT), elegí el preset de Reels/TikTok (28 caracteres) o YouTube (42 caracteres) y descargá el archivo .srt o .vtt listo para CapCut, Premiere o YouTube."
+              }
+            }
+          ]
+        }
+      ]
+    </script>
+
+    <!-- Prevent dark/light theme flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('voznauta_theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

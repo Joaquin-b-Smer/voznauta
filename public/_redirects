@@ -1,0 +1,2 @@
+# Cloudflare Pages SPA fallback (pre-rendered SEO routes in dist/<route>/index.html take precedence automatically)
+/* /index.html 200
