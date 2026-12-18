@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* ==========================================================================
    VozNauta by JoApps — Design System (JoApps Nauta Ecosystem Parity)
    Light (:root) & Dark (html.dark) exact tokens matching
