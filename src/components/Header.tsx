@@ -206,6 +206,17 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </div>
 
+      {/* Slim mobile bar with Donate */}
+      <div
+        className="flex items-center justify-between gap-2 border-t px-4 py-1.5 md:hidden"
+        style={{ borderColor: 'var(--border-subtle)' }}
+      >
+        <span className="truncate text-[11px] font-medium" style={{ color: 'var(--text-secondary)' }}>
+          {lang === 'en' ? '100% free · No sign-up' : '100% gratis · Sin registro'}
+        </span>
+        <SupportPill lang={lang} appName="VozNauta" placement="mobile_header_pill" />
+      </div>
+
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
         <div
