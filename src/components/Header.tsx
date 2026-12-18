@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { History, Menu, Mic, Moon, Sparkles, Sun, X } from 'lucide-react';
 import type { ThemeMode, UILang } from '../types/transcription';
 import type { TranslationDict } from '../i18n/translations';
+import { SupportPill } from './SupportPrompt';
 
 interface HeaderProps {
   lang: UILang;
@@ -117,6 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Right: Desktop controls */}
         <div className="flex items-center gap-2">
+          <SupportPill lang={lang} appName="VozNauta" className="hidden md:inline-flex" />
           <div className="hidden items-center gap-2 lg:flex">
             <span
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold"
@@ -262,6 +264,15 @@ export const Header: React.FC<HeaderProps> = ({
                 {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
             </div>
+          </div>
+          <div className="mt-2.5">
+            <SupportPill
+              lang={lang}
+              appName="VozNauta"
+              variant="mobile"
+              placement="mobile_menu_pill"
+              onAfterClick={() => setMobileMenuOpen(false)}
+            />
           </div>
         </div>
       )}

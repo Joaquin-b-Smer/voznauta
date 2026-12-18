@@ -71,6 +71,7 @@ import { Header } from './components/Header';
 import { TranscriptWorkspace } from './components/TranscriptWorkspace';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { FooterAndInfo } from './components/FooterAndInfo';
+import { SupportInlineHint, SupportToast, triggerSupportPrompt } from './components/SupportPrompt';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -420,6 +421,7 @@ export default function App() {
       await saveSession(session, audioBlob);
       const updatedList = await listSessions();
       setSessions(updatedList);
+      triggerSupportPrompt(1800);
     },
     [setAudioFromBlob]
   );
@@ -1420,6 +1422,13 @@ export default function App() {
                   }}
                 />
               </div>
+              <SupportInlineHint
+                lang={lang}
+                appName="VozNauta"
+                className="mt-2.5 w-full"
+                messageEs="Transcribiendo 100% local con Whisper IA gratis. Si te sirve,"
+                messageEn="Transcribing 100% locally with Whisper AI for free. If it helps,"
+              />
             </div>
           )}
 
@@ -2048,6 +2057,16 @@ export default function App() {
           <span>{toastMsg}</span>
         </div>
       )}
+
+      <SupportToast
+        lang={lang}
+        appName="VozNauta"
+        titleEs="¡Transcripción lista!"
+        titleEn="Transcript ready!"
+        bodyEs="VozNauta transcribe 100% local, sin bots ni suscripciones. Si te ahorró tiempo, podés apoyarnos."
+        bodyEn="VozNauta transcribes 100% locally with no bots or subscriptions. If it saved you time, support us."
+        bottomClass={toastMsg ? 'bottom-20' : 'bottom-5'}
+      />
     </div>
   );
 }
