@@ -7,15 +7,23 @@ declare global {
   }
 }
 
-export function trackPageView(path: string, title?: string): void {
+let lastTrackedKey = '';
+
+export function trackPageView(path: string, title?: string, lang?: string): void {
   try {
-    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-      window.gtag('event', 'page_view', {
-        page_path: path,
-        page_title: title || document.title,
-        page_location: window.location.href,
-      });
-    }
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    const resolvedTitle = title || document.title;
+    const key = `${path}|${resolvedTitle}|${lang || ''}`;
+    if (key === lastTrackedKey) return;
+    lastTrackedKey = key;
+
+    window.gtag('event', 'page_view', {
+      app_name: 'VozNauta',
+      page_path: path,
+      page_title: resolvedTitle,
+      page_location: window.location.href,
+      ...(lang ? { language: lang } : {}),
+    });
   } catch {
     // Ignore analytics errors (e.g. adblockers)
   }

@@ -80,10 +80,11 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
           },
         ];
 
+  const langSuffix = lang === 'en' ? '/en' : '';
   const joappsSuite = [
     {
       name: 'StemNauta',
-      url: 'https://stemnauta.joapps.com.ar/',
+      url: `https://stemnauta.joapps.com.ar${langSuffix}`,
       icon: Music,
       desc:
         lang === 'es'
@@ -92,7 +93,7 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
     },
     {
       name: 'ConverNauta',
-      url: 'https://convernauta.joapps.com.ar/',
+      url: `https://convernauta.joapps.com.ar${langSuffix}`,
       icon: FileAudio,
       desc:
         lang === 'es'
@@ -101,7 +102,7 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
     },
     {
       name: 'PDFNauta',
-      url: 'https://pdfnauta.joapps.com.ar/',
+      url: `https://pdfnauta.joapps.com.ar${langSuffix}`,
       icon: FileText,
       desc:
         lang === 'es'
@@ -163,7 +164,7 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
             <span>
               {t.stemHintText}{' '}
               <a
-                href="https://stemnauta.joapps.com.ar/"
+                href={`https://stemnauta.joapps.com.ar${langSuffix}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-bold underline"
@@ -338,7 +339,7 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
 
             <div className="flex flex-wrap items-center gap-2.5">
               <a
-                href="https://joapps.com.ar"
+                href={`https://joapps.com.ar${langSuffix}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nauta-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold"

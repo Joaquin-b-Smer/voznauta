@@ -37,7 +37,13 @@ import {
 } from './types/transcription';
 import { getTranslations } from './i18n/translations';
 import { trackEvent, trackPageView } from './lib/analytics';
-import { matchSeoRoute, SEO_ROUTES, SITE_URL, type SeoRouteDefinition } from './lib/seoRoutes';
+import {
+  buildVozNautaJsonLd,
+  matchSeoRoute,
+  SEO_ROUTES,
+  SITE_URL,
+  type SeoRouteDefinition,
+} from './lib/seoRoutes';
 import { detectHardwareCapabilities } from './lib/hardware';
 import {
   decodeMediaTo16k,
@@ -162,21 +168,35 @@ function buildDemoSession(lang: UILang): TranscriptionSession {
 }
 
 export default function App() {
-  const initialRoute = useMemo(() => matchSeoRoute(window.location.pathname), []);
-  const [activeRoute, setActiveRoute] = useState<SeoRouteDefinition>(initialRoute);
+  const initialResolved = useMemo(() => {
+    const matched = matchSeoRoute(window.location.pathname);
+    if (window.location.pathname !== '/' && window.location.pathname !== '') {
+      return { route: matched, lang: matched.lang };
+    }
+    let resolvedLang: UILang = 'es';
+    if (window.location.search.includes('lang=en')) {
+      resolvedLang = 'en';
+    } else {
+      try {
+        const saved = localStorage.getItem('voznauta_lang');
+        if (saved === 'en' || saved === 'es') resolvedLang = saved;
+      } catch {
+        // ignore storage errors
+      }
+    }
+    const routeForLang =
+      resolvedLang === matched.lang
+        ? matched
+        : SEO_ROUTES.find(
+            (r) => r.path === (resolvedLang === 'en' ? matched.altEnPath : matched.altEsPath)
+          ) || matched;
+    return { route: routeForLang, lang: resolvedLang };
+  }, []);
+  const initialRoute = initialResolved.route;
+  const [activeRoute, setActiveRoute] = useState<SeoRouteDefinition>(initialResolved.route);
 
   // Language & Theme
-  const [lang, setLang] = useState<UILang>(() => {
-    if (window.location.pathname !== '/' && window.location.pathname !== '') {
-      return initialRoute.lang;
-    }
-    if (window.location.search.includes('lang=en')) {
-      return 'en';
-    }
-    const saved = localStorage.getItem('voznauta_lang');
-    if (saved === 'en' || saved === 'es') return saved;
-    return navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
-  });
+  const [lang, setLang] = useState<UILang>(initialResolved.lang);
 
   const [theme, setTheme] = useState<ThemeMode>(() => {
     const saved = localStorage.getItem('voznauta_theme');
@@ -312,20 +332,49 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const canonicalUrl = activeRoute.path === '/' ? SITE_URL : `${SITE_URL}${activeRoute.path}`;
+    const esUrl = activeRoute.altEsPath === '/' ? SITE_URL : `${SITE_URL}${activeRoute.altEsPath}`;
+    const enUrl = `${SITE_URL}${activeRoute.altEnPath}`;
+
     document.documentElement.lang = lang;
     document.title = activeRoute.title;
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', activeRoute.description);
-    const canonEl = document.querySelector('link[rel="canonical"]');
-    if (canonEl) {
-      canonEl.setAttribute(
-        'href',
-        activeRoute.path === '/' ? SITE_URL : `${SITE_URL}${activeRoute.path}`
-      );
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    const setLink = (selector: string, href: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('href', href);
+    };
+
+    setMeta('meta[name="description"]', activeRoute.description);
+    setMeta('meta[name="keywords"]', activeRoute.keywords);
+    setMeta('meta[property="og:title"]', activeRoute.title);
+    setMeta('meta[property="og:description"]', activeRoute.description);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[property="og:locale"]', lang === 'es' ? 'es_AR' : 'en_US');
+    setMeta('meta[property="og:locale:alternate"]', lang === 'es' ? 'en_US' : 'es_AR');
+    setMeta('meta[name="twitter:title"]', activeRoute.title);
+    setMeta('meta[name="twitter:description"]', activeRoute.description);
+
+    setLink('link[rel="canonical"]', canonicalUrl);
+    setLink('link[rel="alternate"][hreflang="es"]', esUrl);
+    setLink('link[rel="alternate"][hreflang="en"]', enUrl);
+    setLink('link[rel="alternate"][hreflang="x-default"]', esUrl);
+
+    const jsonLdEl = document.getElementById('voznauta-jsonld');
+    if (jsonLdEl) {
+      jsonLdEl.textContent = JSON.stringify(buildVozNautaJsonLd(activeRoute));
     }
-    localStorage.setItem('voznauta_lang', lang);
+
+    try {
+      localStorage.setItem('voznauta_lang', lang);
+    } catch {
+      // ignore storage errors
+    }
     setSpeechLang((prev) => (prev === 'auto' ? 'auto' : lang));
-    trackPageView(activeRoute.path, activeRoute.title);
+    trackPageView(activeRoute.path, activeRoute.title, lang);
   }, [lang, activeRoute]);
 
   // Hardware detection & load local IndexedDB history

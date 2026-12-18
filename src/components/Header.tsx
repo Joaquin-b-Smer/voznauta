@@ -25,6 +25,7 @@ export const Header: React.FC<HeaderProps> = ({
   onResetBrand,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const joappsUrl = lang === 'en' ? 'https://joapps.com.ar/en' : 'https://joapps.com.ar';
 
   return (
     <header
@@ -38,7 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Left: Back to JoApps */}
         <div className="flex items-center">
           <a
-            href="https://joapps.com.ar"
+            href={joappsUrl}
             target="_blank"
             rel="noopener noreferrer"
             title={t.backToJoapps}

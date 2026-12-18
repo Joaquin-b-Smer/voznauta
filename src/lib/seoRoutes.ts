@@ -305,3 +305,110 @@ export function matchSeoRoute(pathname: string): SeoRouteDefinition {
   }
   return SEO_ROUTES[0];
 }
+
+export const SEO_FAQS: Record<UILang, Array<{ q: string; a: string }>> = {
+  es: [
+    {
+      q: '¿Cómo paso notas de voz de WhatsApp a texto gratis?',
+      a: 'Descargá o reenviá tus audios de WhatsApp (.ogg o .opus) y arrastralos directamente a VozNauta. Podés subir varios audios juntos, unirlos en un solo texto y exportarlos a Word, PDF o TXT gratis y sin límites.',
+    },
+    {
+      q: '¿Mis audios o reuniones se suben a algún servidor?',
+      a: 'No. Con Whisper Local (WebGPU/WASM), toda la transcripción se ejecuta directamente en tu navegador o celular. Tus archivos nunca se suben ni se guardan en servidores externos.',
+    },
+    {
+      q: '¿Cómo funciona la grabación de reuniones sin bots?',
+      a: 'En la pestaña Grabar Audio / Reunión elegí Reunión sin Bots, seleccioná la pestaña de Meet, Zoom, Teams o YouTube y activá Compartir audio de la pestaña. VozNauta graba tu micrófono y la reunión en canales estéreo separados para etiquetar automáticamente Vos vs. Reunión.',
+    },
+    {
+      q: '¿Cómo generar subtítulos SRT o VTT gratis para Reels, TikTok y YouTube?',
+      a: 'Subí tu audio o video a VozNauta, abrí la vista Subtítulos (SRT/VTT), elegí el preset de Reels/TikTok (28 caracteres) o YouTube (42 caracteres) y descargá el archivo .srt o .vtt listo para CapCut, Premiere o YouTube.',
+    },
+  ],
+  en: [
+    {
+      q: 'How do I convert WhatsApp voice notes to text for free?',
+      a: 'Export or forward your WhatsApp voice notes (.ogg or .opus) and drag them into VozNauta. Drop multiple clips at once, merge them chronologically, and export to Word, PDF, or TXT for free with zero limits.',
+    },
+    {
+      q: 'Are my audio files or meetings uploaded to any server?',
+      a: 'Never. With Local Whisper AI (WebGPU/WASM), all transcription runs directly inside your own browser or phone. Your files never leave your device.',
+    },
+    {
+      q: 'How does Bot-Free Meeting Recording work?',
+      a: 'In the Record Audio / Meeting tab choose Bot-Free Meeting, select your Meet, Zoom, Teams, or YouTube tab and enable Also share tab audio. VozNauta records your mic and the meeting in separate stereo channels to automatically label You vs. Meeting.',
+    },
+    {
+      q: 'How do I generate free SRT or VTT subtitles for Reels, TikTok, and YouTube?',
+      a: 'Upload your audio or video to VozNauta, open the Subtitles (SRT/VTT) view, pick the Reels/TikTok (28 chars) or YouTube (42 chars) preset, and download ready-to-use .srt or .vtt files for CapCut, Premiere, or YouTube.',
+    },
+  ],
+};
+
+export function buildVozNautaJsonLd(route: SeoRouteDefinition) {
+  const canonicalUrl = route.path === '/' ? SITE_URL : `${SITE_URL}${route.path}`;
+  const isEs = route.lang === 'es';
+  const faqs = SEO_FAQS[route.lang];
+
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: 'VozNauta by JoApps',
+      alternateName: 'VozNauta',
+      url: canonicalUrl,
+      image: `${SITE_URL}/og-cover.png`,
+      applicationCategory: 'ProductivityApplication',
+      operatingSystem: 'Any (Web Browser, WebGPU / WebAssembly)',
+      inLanguage: route.lang,
+      isAccessibleForFree: true,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+      featureList: isEs
+        ? [
+            'Transcripción de voz a texto con Whisper IA local (WebGPU + CPU)',
+            'Notas de voz de WhatsApp (.ogg / .opus) individuales y por lotes',
+            'Dictado por voz en tiempo real y modo 100% privado offline',
+            'Grabación de reuniones sin bots con separación estéreo de hablantes',
+            'Editor sincronizado con waveform y recorte inteligente de silencios VAD',
+            'Generador y editor de subtítulos SRT y VTT para Reels, TikTok y YouTube',
+            'Exportación local a Word (.docx), PDF, SRT, VTT, Markdown, TXT, CSV y JSON',
+          ]
+        : [
+            'Local Whisper AI speech-to-text in browser (WebGPU + CPU)',
+            'Single and batch WhatsApp voice notes (.ogg / .opus)',
+            'Real-time live voice dictation and 100% private offline mode',
+            'Bot-free meeting recording with stereo speaker separation',
+            'Waveform-synced editor with smart VAD silence trimming',
+            'Automatic SRT & VTT subtitle generator for Reels, TikTok & YouTube',
+            'Local export to Word (.docx), PDF, SRT, VTT, Markdown, TXT, CSV & JSON',
+          ],
+      description: route.description,
+      creator: {
+        '@type': 'Organization',
+        name: 'JoApps',
+        url: 'https://joapps.com.ar',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'JoApps',
+        url: 'https://joapps.com.ar',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.a,
+        },
+      })),
+    },
+  ];
+}
