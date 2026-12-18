@@ -28,7 +28,7 @@ function buildNoscriptFallback(route: SeoRouteDefinition): string {
     .map((r) => `<a href="${escapeHtmlAttr(r.path)}">${escapeHtmlAttr(r.shortLabel)}</a>`)
     .join(' · ');
   const suffix = route.lang === 'en' ? '/en' : '';
-  const ecosystemLinks = `<p style="margin-top:20px">JoApps Ecosystem: <a href="https://joapps.com.ar${suffix}">JoApps</a> · <a href="https://pdfnauta.joapps.com.ar${suffix}">PDFNauta</a> · <a href="https://stemnauta.joapps.com.ar${suffix}">StemNauta</a> · <a href="https://convernauta.joapps.com.ar${suffix}">ConverNauta</a></p>`;
+  const ecosystemLinks = `<p style="margin-top:20px">JoApps Ecosystem: <a href="https://joapps.com.ar${suffix}">JoApps</a> · <a href="https://pdfnauta.joapps.com.ar${suffix}">PDFNauta</a> · <a href="https://stemnauta.joapps.com.ar${suffix}">StemNauta</a> · <a href="https://convernauta.joapps.com.ar${suffix}">ConverNauta</a> · <a href="https://modinauta.joapps.com.ar${suffix}">ModiNauta</a></p>`;
 
   return `<noscript><main style="max-width:860px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif;color:#fff;background:#0a0a0a;"><h1>${escapeHtmlAttr(heading)}</h1><p>${escapeHtmlAttr(route.heroSubtitle)}</p>${faqsHtml}<nav style="margin-top:24px">${linksHtml}</nav>${ecosystemLinks}</main></noscript>`;
 }

@@ -4,6 +4,7 @@ import {
   ExternalLink,
   FileAudio,
   FileText,
+  Home,
   Instagram,
   Mic,
   Music,
@@ -117,6 +118,15 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
         lang === 'es'
           ? 'Analizador de seguidores de Instagram 100% local, sin contraseñas ni bloqueos.'
           : '100% local Instagram followers analyzer without passwords or account risk.',
+    },
+    {
+      name: 'ModiNauta',
+      url: `https://modinauta.joapps.com.ar${langSuffix}`,
+      icon: Home,
+      desc:
+        lang === 'es'
+          ? 'Rediseñá espacios con IA gratis a partir de una foto, con Antes/Después y presupuesto.'
+          : 'Redesign rooms with AI for free from a photo, with Before/After slider & budget.',
     },
   ];
 
@@ -255,7 +265,7 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
         <h2 className="font-display mb-5 text-center text-lg font-extrabold tracking-tight sm:text-xl">
           {t.ecosystemTitle}
         </h2>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {joappsSuite.map((app) => {
             const Icon = app.icon;
             return (
