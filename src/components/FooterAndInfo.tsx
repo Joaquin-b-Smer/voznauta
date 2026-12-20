@@ -359,6 +359,42 @@ export const FooterAndInfo: React.FC<FooterAndInfoProps> = ({
               </a>
             </div>
           </div>
+
+          <div
+            className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-4 text-xs"
+            style={{
+              borderColor: 'var(--border-subtle)',
+              color: 'var(--text-muted)',
+            }}
+          >
+            <span>© {new Date().getFullYear()} JoApps · VozNauta</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <a
+                href={lang === 'en' ? 'https://joapps.com.ar/en/privacy' : 'https://joapps.com.ar/privacidad'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:underline"
+              >
+                {lang === 'en' ? 'Privacy Policy' : 'Privacidad'}
+              </a>
+              <a
+                href={lang === 'en' ? 'https://joapps.com.ar/en/terms' : 'https://joapps.com.ar/terminos'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:underline"
+              >
+                {lang === 'en' ? 'Terms of Use' : 'Términos'}
+              </a>
+              <a
+                href={`https://joapps.com.ar${langSuffix}#contacto`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:underline"
+              >
+                {lang === 'en' ? 'Contact' : 'Contacto'}
+              </a>
+            </div>
+          </div>
         </div>
       </footer>
     </>
